@@ -173,7 +173,7 @@ def tune(pitch)
     freq /= 2 while freq >= 880
     freq *= 2 while freq < 440
     ref_key = 69 + (Math.log(freq/440.0, 2) * 12).round
-    ref = 440.0 * 2 ** ((slot(pitch).round % 12).to_f / 12)
+    ref = 440.0 * 2 ** ((ref_key - 69).to_f / 12)
     adjust = Math.log(freq/ref, 2) * 12
     puts "#{freq}, #{ref}, #{ref_key}, #{_}, #{num}, #{adjust}"
     msb, lsb = pitch_bend(adjust, 2)
