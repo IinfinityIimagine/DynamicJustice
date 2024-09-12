@@ -93,6 +93,6 @@ namespace dynamic_justice::tuning::__testing
 		}
 		return true;
 	}
-	static_assert(__equal_temperament_ratio<1, 101>);
+	static_assert(__equal_temperament_ratio<1, 101>());
 #undef __dynamic_justice_test_string_cvref
 } // namespace dynamic_justice::tuning::__testing*/

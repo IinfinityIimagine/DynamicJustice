@@ -8,7 +8,7 @@ namespace dynamic_justice::tuning
 		const ArrayOf<double, unique_notes_per_octave> auto &complexity,
 		const ArrayOf<double, unique_notes_per_octave> auto &polyphonic_tuning,
 		const ArrayOf<double, unique_notes_per_octave> auto &monophonic_tuning,
-		const IterableArrayOf<note_info, unique_notes_per_octave> auto &notes,
+		const IterableArrayOf<note_info<unique_notes_per_octave>, unique_notes_per_octave> auto &notes,
 		note_id<unique_notes_per_octave> input)
 	{
 		if (notes[input]) return notes[input].frequency;
