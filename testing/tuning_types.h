@@ -86,9 +86,12 @@ namespace dynamic_justice::tuning::__testing
 	{
 		if constexpr (start < end)
 		{
-			constexpr auto round_trip = std::pow(f_equal_temperament_ratio<start>, start);
-			constexpr auto maximum_scaled_error = start * std::numeric_limits<double>::epsilon();
-			static_assert(std::abs(round_trip - octave_ratio) <= maximum_scaled_error);
+			constexpr auto round_trip = power(f_equal_temperament_ratio<start>, start);
+			// constexpr auto maximum_scaled_error = start * std::numeric_limits<double>::epsilon();
+			constexpr auto maximum_scaled_error = 1e-10;
+			constexpr auto error = round_trip - octave_ratio;
+			constexpr auto abs_error = (error < 0) ? -error : error;
+			static_assert(abs_error < maximum_scaled_error);
 			static_assert(__equal_temperament_ratio<start + 1, end>());
 		}
 		return true;

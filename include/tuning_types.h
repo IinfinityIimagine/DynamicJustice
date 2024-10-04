@@ -8,6 +8,30 @@
 #include <tuple>
 #include <type_traits>
 
+consteval double power(double base, std::size_t exp)
+{
+    double result = 1.0;
+    for (; exp > 0; base *= base, exp >>= 1)
+        if (exp & 1) result *= base;
+    return result;
+}
+
+consteval double nth_root(double A, int N)
+{
+	// const double epsilon = std::numeric_limits<double>::epsilon();
+    double x = A;
+    double delta = std::numeric_limits<double>::max();
+
+    while (delta > 1e-10) {
+        double x_new = ((N - 1.0) * x + A / power(x, N - 1)) / N;
+        delta = (x_new - x);
+		if (delta < 0) delta = -delta;
+        x = x_new;
+    }
+
+    return x;
+}
+
 #define __dynamic_justice_edo_template(...) template <__VA_ARGS__ __VA_OPT__(, ) size_t unique_notes_per_octave = 12> \
 	requires(unique_notes_per_octave > 0)
 // namespace dyj = dynamic_justice;
@@ -36,7 +60,7 @@ namespace dynamic_justice::tuning
 
 	__dynamic_justice_edo_template() using tuning_t = std::array<double, unique_notes_per_octave>;
 
-	__dynamic_justice_edo_template() constexpr double f_equal_temperament_ratio = std::pow(octave_ratio, 1.0 / unique_notes_per_octave);
+	__dynamic_justice_edo_template() constexpr double f_equal_temperament_ratio = nth_root(octave_ratio, unique_notes_per_octave);
 
 	__dynamic_justice_edo_template() class note_id
 	{
