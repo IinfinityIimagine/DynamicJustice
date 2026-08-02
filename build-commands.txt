@@ -1,0 +1,5 @@
+clang++ -I ./ --std=c++26 -Wall -Wextra include/rational.h include/tuning.h
+
+g++ -I ./ --std=c++26 -Wall -Wextra include/rational.h include/tuning.h
+
+clang-format -i include/*.h testing/*.h
